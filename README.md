@@ -1,61 +1,41 @@
-# Prompting Techniques: Zero-shot vs Few-shot vs Chain-of-Thought
+# Zero-shot vs Few-shot vs Chain-of-Thought Prompting
 
-**Does the way you word a prompt change how often a small LLM gets reasoning questions right?**
+Mini project for Generative AI (CSDS4001P), UPES Dehradun.
 
-Generative AI mini project (CSDS4001P, UPES Dehradun). It compares three prompting techniques on the same small open-source model, using a fixed question set and automatic scoring.
+We wanted to check if the way a prompt is written changes how many reasoning questions a small LLM answers correctly. We compared three prompting techniques:
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/naman-shukla-ai/prompting-techniques-zero-few-cot/blob/main/Prompting_Techniques_Mini_Project.ipynb)
+- **Zero-shot**: just the instruction and the question
+- **Few-shot**: the instruction, 3 solved examples, then the question
+- **Chain-of-thought**: the instruction plus "think step by step"
 
-## Method
+## What we did
 
-| | |
-|---|---|
-| **Model** | [`Qwen/Qwen2.5-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct), with optional `Qwen2.5-0.5B-Instruct` for a size comparison |
-| **Data** | 15 questions we wrote ourselves, with a fixed answer key: 5 arithmetic, 5 logic, 5 pattern ([`questions.csv`](questions.csv)) |
-| **Techniques** | Zero-shot · Few-shot (3 solved examples) · Chain-of-thought ("think step by step") |
-| **Decoding** | Greedy (`do_sample=False`) for reproducible results, with the same token limit for every method |
-| **Scoring** | Take the text after the last `Final answer:` line, normalise it (₹, commas, markdown), then compare with the answer key |
+- Model: Qwen2.5-1.5B-Instruct (small enough to run on free Colab)
+- 15 questions that we wrote ourselves: 5 arithmetic, 5 logic, 5 pattern (`questions.csv`)
+- Every question was asked with all 3 prompts, so 45 responses in total
+- Each prompt asks the model to end with `Final answer: <answer>`, so we can check the answers with code
+- Greedy decoding, so the results are the same every time it is run
 
-All three prompts share the same instruction and output rule, so only the technique changes:
-
-```text
-Zero-shot:         Answer the following question. End your response with a single line in the form 'Final answer: <answer>'.
-Few-shot:          (same) + 3 solved examples (one arithmetic, one logic, one pattern)
-Chain-of-thought:  (same) + "Think step by step and show your reasoning first."
-```
-
-## Outputs
-
-Running the notebook produces:
-- a results table: correct answers out of 15, accuracy %, average response length, and how many answers followed the format
-- a figure with overall accuracy and accuracy by question type (`accuracy_<model>.png`)
-- a question-by-question ✔/✘ scoreboard
-- a side-by-side comparison of the three responses to one question
-- the questions where the methods disagree, for discussion
-- `results.csv` with all 45 raw responses and their scores
+The notebook prints an accuracy table, makes two graphs (overall accuracy and accuracy by question type) and saves all the responses in `results.csv`.
 
 ## How to run
 
-1. Click **Open in Colab** above, or upload the notebook to [Google Colab](https://colab.research.google.com).
-2. `Runtime → Change runtime type → T4 GPU`
-3. `Runtime → Run all`. This takes about 3–6 minutes on the free tier.
+Open the notebook in Colab:
+https://colab.research.google.com/github/naman-shukla-ai/prompting-techniques-zero-few-cot/blob/main/Prompting_Techniques_Mini_Project.ipynb
 
-To run locally: `pip install -r requirements.txt`, then open the notebook in Jupyter. A GPU is recommended.
+Then go to Runtime > Change runtime type > T4 GPU, and click Run all. It takes about 5 minutes.
 
-## Repository structure
+## Files
 
-```
-├── Prompting_Techniques_Mini_Project.ipynb   # end-to-end experiment
-├── questions.csv                             # 15 questions + answer key
-├── requirements.txt
-└── README.md
-```
+- `Prompting_Techniques_Mini_Project.ipynb` - the full code
+- `questions.csv` - questions and answers
+- `requirements.txt` - libraries used
 
 ## References
 
-- Wei et al. (2022). *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models.* [arXiv:2201.11903](https://arxiv.org/abs/2201.11903)
-- Schulhoff et al. (2024). *The Prompt Report: A Systematic Survey of Prompting Techniques.* [arXiv:2406.06608](https://arxiv.org/abs/2406.06608)
-- OpenAI. [Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)
+- Wei et al. (2022), Chain-of-Thought Prompting Elicits Reasoning in Large Language Models
+- Brown et al. (2020), Language Models are Few-Shot Learners
+- Kojima et al. (2022), Large Language Models are Zero-Shot Reasoners
 
 ## Team
 

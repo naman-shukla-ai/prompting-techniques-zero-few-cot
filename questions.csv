@@ -1,16 +1,16 @@
-qid,category,question,answer
-1,arithmetic,Four notebooks cost ₹120. What do seven notebooks cost at the same rate?,210
-2,arithmetic,A train travels at 60 km per hour for 2.5 hours. How many kilometres does it travel?,150
-3,arithmetic,Riya has 48 sweets. She gives one quarter of them to her brother and then gives 10 to her friend. How many sweets does she have left?,26
-4,arithmetic,A shirt costs ₹800. It is sold at a 15% discount. What is the sale price in rupees?,680
-5,arithmetic,A 500 litre tank already contains 150 litres. Water flows in at 25 litres per minute. How many minutes will it take to fill the tank completely?,14
-6,logic,All roses are flowers. Some flowers fade quickly. Can we conclude for certain that some roses fade quickly? Answer Yes or No.,no
-7,logic,Amit is taller than Bina. Bina is taller than Chetan. Who is the shortest?,chetan
-8,logic,"If today is Wednesday, what day of the week will it be 10 days from today?",saturday
-9,logic,"In a race, you overtake the person who is in second place. What position are you in now? Answer with a number.",2|second|2nd
-10,logic,A is the father of B. B is the sister of C. What is A to C?,father
-11,pattern,"What is the next number in the sequence: 2, 6, 12, 20, 30, ?",42
-12,pattern,"What is the next number in the sequence: 3, 9, 27, 81, ?",243
-13,pattern,"What is the next number in the sequence: 1, 1, 2, 3, 5, 8, ?",13
-14,pattern,"What is the next letter in the sequence: A, C, F, J, O, ?",u
-15,pattern,"What is the next number in the sequence: 5, 11, 23, 47, ?",95
+category,question,answer,qid
+arithmetic,Four notebooks cost ₹120. What do seven notebooks cost at the same rate?,210,1
+arithmetic,A train travels at 60 km per hour for 2.5 hours. How many kilometres does it travel?,150,2
+arithmetic,Riya has 48 sweets. She gives one quarter of them to her brother and then gives 10 to her friend. How many sweets does she have left?,26,3
+arithmetic,A shirt costs ₹800. It is sold at a 15% discount. What is the sale price in rupees?,680,4
+arithmetic,A 500 litre tank already contains 150 litres. Water flows in at 25 litres per minute. How many minutes will it take to fill the tank completely?,14,5
+logic,All roses are flowers. Some flowers fade quickly. Can we conclude for certain that some roses fade quickly? Answer Yes or No.,no,6
+logic,Amit is taller than Bina. Bina is taller than Chetan. Who is the shortest?,chetan,7
+logic,"If today is Wednesday, what day of the week will it be 10 days from today?",saturday,8
+logic,"In a race, you overtake the person who is in second place. What position are you in now? Answer with a number.",2|second|2nd,9
+logic,A is the father of B. B is the sister of C. What is A to C?,father,10
+pattern,"What is the next number in the sequence: 2, 6, 12, 20, 30, ?",42,11
+pattern,"What is the next number in the sequence: 3, 9, 27, 81, ?",243,12
+pattern,"What is the next number in the sequence: 1, 1, 2, 3, 5, 8, ?",13,13
+pattern,"What is the next letter in the sequence: A, C, F, J, O, ?",u,14
+pattern,"What is the next number in the sequence: 5, 11, 23, 47, ?",95,15
