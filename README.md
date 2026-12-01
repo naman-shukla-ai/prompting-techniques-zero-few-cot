@@ -4,7 +4,7 @@
 
 Generative AI mini project (CSDS4001P, UPES Dehradun). It compares three prompting techniques on the same small open-source model, using a fixed question set and automatic scoring.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/naman-shukla-ai/prompting-techniques-zero-few-cotprompting-techniques-zero-few-cot/blob/main/Prompting_Techniques_Mini_Project.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/naman-shukla-ai/prompting-techniques-zero-few-cot/blob/main/Prompting_Techniques_Mini_Project.ipynb)
 
 ## Method
 
